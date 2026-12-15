@@ -57,6 +57,23 @@
         }
         body:not(.bg-ready)::after { background: var(--bg-color); }
 
+        /* ============ 최초 로딩 화면 ============ */
+        .boot-screen {
+            position: fixed; inset: 0; z-index: 950;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 1.1rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .boot-screen.hide { display: none; }
+        body:not(.bg-ready) .boot-screen { color: var(--primary); text-shadow: none; }
+        .boot-spinner {
+            width: 34px; height: 34px; border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.35); border-top-color: #fff;
+            animation: bootspin 0.8s linear infinite;
+        }
+        body:not(.bg-ready) .boot-spinner { border-color: var(--border); border-top-color: var(--primary); }
+        @keyframes bootspin { to { transform: rotate(360deg); } }
+        .boot-text { font-size: 0.95rem; font-weight: 600; }
+
         /* ============ 로그인 화면 ============ */
         .login-screen {
             position: fixed; inset: 0; z-index: 900;
@@ -319,8 +336,14 @@
 </head>
 <body>
 
+    <!-- ===================== 최초 로딩 화면 ===================== -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-spinner"></div>
+        <div class="boot-text" id="bootText">불러오는 중...</div>
+    </div>
+
     <!-- ===================== 로그인 화면 ===================== -->
-    <div class="login-screen" id="loginScreen">
+    <div class="login-screen hide" id="loginScreen">
         <div class="login-box">
             <div class="login-brand">
                 <h1>인사총무팀<br>공지사항 · Q&amp;A</h1>
@@ -350,10 +373,11 @@
 
                     <div class="check-row">
                         <label class="check-item"><input type="checkbox" id="saveIdChk"> 아이디 저장</label>
-                        <label class="check-item"><input type="checkbox" id="autoLoginChk"> 자동 로그인</label>
+                        <label class="check-item"><input type="checkbox" id="autoLoginChk"> 비밀번호 저장 (자동 로그인)</label>
                     </div>
                     <div class="form-hint" style="margin-bottom:1.2rem;">
-                        자동 로그인은 비밀번호를 저장하지 않고, 30일간 유효한 1회용 토큰을 사용합니다. 공용 PC에서는 사용하지 마세요.
+                        체크하면 다음 접속부터 로그인 화면 없이 바로 들어갑니다. 30일간 유지되며,
+                        로그아웃하면 해제됩니다. <b>공용 PC에서는 사용하지 마세요.</b>
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width:100%;" id="loginSubmitBtn">로그인</button>
@@ -375,11 +399,11 @@
         <div class="login-box">
             <div class="login-brand">
                 <h1>최초 접속<br>비밀번호 설정</h1>
-                <p>인사총무팀에서 받은 임시 비밀번호를 확인한 뒤, 본인이 사용할 비밀번호를 직접 정해 주세요.</p>
+                <p id="setupBrandDesc">본인 확인 후 사용할 비밀번호를 직접 정해 주세요.</p>
                 <ul>
                     <li><span style="color:var(--brand-strong);">•</span> 설정이 끝나면 바로 게시판으로 들어갑니다</li>
-                    <li><span style="color:var(--brand-strong);">•</span> 임시 비밀번호는 발급 후 72시간까지만 유효합니다</li>
-                    <li><span style="color:var(--brand-strong);">•</span> 기한이 지났다면 인사총무팀에 재발급을 요청하세요</li>
+                    <li><span style="color:var(--brand-strong);">•</span> 한 번 설정하면 이 화면은 다시 쓰지 않습니다</li>
+                    <li><span style="color:var(--brand-strong);">•</span> 본인 정보가 맞는데 안 된다면 인사총무팀에 문의하세요</li>
                 </ul>
             </div>
 
@@ -394,9 +418,13 @@
                         <label for="setupIdInput">사번</label>
                         <input type="text" id="setupIdInput" class="form-control" required maxlength="50" autocomplete="username" placeholder="사번 입력" oninput="onSetupPwInput()">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="setupNameGroup">
+                        <label for="setupNameInput">이름</label>
+                        <input type="text" id="setupNameInput" class="form-control" maxlength="50" autocomplete="name" placeholder="등록된 이름">
+                    </div>
+                    <div class="form-group" id="setupTempGroup" style="display:none;">
                         <label for="setupTempInput">임시 비밀번호</label>
-                        <input type="password" id="setupTempInput" class="form-control" required maxlength="100" autocomplete="one-time-code" placeholder="발급받은 임시 비밀번호">
+                        <input type="password" id="setupTempInput" class="form-control" maxlength="100" autocomplete="one-time-code" placeholder="발급받은 임시 비밀번호">
                     </div>
                     <div class="form-group">
                         <label for="setupNewInput">사용할 비밀번호</label>
@@ -409,6 +437,10 @@
                         <label for="setupConfirmInput">비밀번호 확인</label>
                         <input type="password" id="setupConfirmInput" class="form-control" required maxlength="100" autocomplete="new-password" oninput="onSetupPwInput()">
                         <div class="form-hint" id="setupMatchHint"></div>
+                    </div>
+
+                    <div class="check-row">
+                        <label class="check-item"><input type="checkbox" id="setupAutoChk"> 비밀번호 저장 (자동 로그인)</label>
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width:100%;" id="setupSubmitBtn">설정하고 시작하기</button>
@@ -711,11 +743,13 @@
         var CATEGORY_TREE = {};
         var TYPE_OPTIONS = [];
         var PW_POLICY = { minLength: 8, rules: [] };
+        var SETUP_CFG = { requireTempPw: false, requireName: true };
 
         var MAX_FILE_BYTES = 10 * 1024 * 1024;
         var SS_TOKEN = 'board_session_token';
         var LS_REMEMBER = 'board_remember_token';
         var LS_SAVED_ID = 'board_saved_id';
+        var LS_AUTO_PREF = 'board_autologin_pref';   // 자동 로그인 사용 여부(설정값)
 
         // ===================== 저장소 =====================
         function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -863,12 +897,14 @@
                 CATEGORY_TREE = res.categories || {};
                 TYPE_OPTIONS = res.types || [];
                 if (res.passwordPolicy) PW_POLICY = res.passwordPolicy;
+                if (res.setup) SETUP_CFG = res.setup;
             });
         }
 
         /** API 주소 미설정 시 로그인 화면에 안내 */
         function checkApiConfigured() {
             if (isGas()) return true;
+            hideBootScreen();
             var reason = !window.APP_CONFIG
                 ? 'config.js 를 불러오지 못했습니다. index.html 과 같은 위치에 있는지 확인해 주세요.'
                 : 'config.js 의 API_URL 이 올바르지 않습니다. Apps Script 배포 URL(.../exec)을 입력해 주세요.';
@@ -900,7 +936,12 @@
         }
 
         // ===================== 로그인 화면 =====================
+        function hideBootScreen() {
+            document.getElementById('bootScreen').classList.add('hide');
+        }
+
         function showLoginScreen(errMsg) {
+            hideBootScreen();
             document.getElementById('loginScreen').classList.remove('hide');
             document.getElementById('setupScreen').classList.add('hide');
             document.getElementById('topBar').style.display = 'none';
@@ -910,6 +951,7 @@
             var savedId = lsGet(LS_SAVED_ID) || '';
             document.getElementById('loginIdInput').value = savedId;
             document.getElementById('saveIdChk').checked = !!savedId;
+            document.getElementById('autoLoginChk').checked = lsGet(LS_AUTO_PREF) === 'Y';
             document.getElementById('loginPwInput').value = '';
 
             setLoginError(errMsg || '');
@@ -926,6 +968,7 @@
         }
 
         function hideLoginScreen() {
+            hideBootScreen();
             document.getElementById('loginScreen').classList.add('hide');
             document.getElementById('topBar').style.display = '';
             document.getElementById('appWrapper').classList.remove('locked');
@@ -938,6 +981,7 @@
             var autoLogin = document.getElementById('autoLoginChk').checked;
 
             if (saveId) lsSet(LS_SAVED_ID, idVal); else lsDel(LS_SAVED_ID);
+            if (autoLogin) lsSet(LS_AUTO_PREF, 'Y'); else lsDel(LS_AUTO_PREF);
             setLoginError('');
 
             if (!isGas()) {
@@ -959,14 +1003,16 @@
                 .then(function () { btn.textContent = '로그인'; btn.disabled = false; });
         }
 
-        function applyLogin(res) {
+        function applyLogin(res, silent) {
             setToken(res.token);
             currentUser = { userId: res.userId, name: res.name, role: res.role, dept: res.dept || '' };
+            document.getElementById('setupScreen').classList.add('hide');
             hideLoginScreen();
             refreshAuthUI();
             searchData();
-            if (res.mustChangePw) openPwChangeModal(true);
-            else showToast(res.name + '님, 환영합니다.');
+
+            if (res.mustChangePw) { openPwChangeModal(true); return; }
+            showToast(res.name + '님, ' + (silent ? '자동 로그인되었습니다.' : '환영합니다.'));
             notifyBgFailure();
         }
 
@@ -974,18 +1020,23 @@
             var rt = lsGet(LS_REMEMBER);
             if (!rt || !isGas()) { showLoginScreen(''); return; }
 
+            document.getElementById('bootText').textContent = '자동 로그인 중...';
+
             callApi('apiAutoLogin', [rt])
                 .then(function (res) {
-                    lsSet(LS_REMEMBER, res.rememberToken); // 토큰 회전
-                    applyLogin(res);
+                    lsSet(LS_REMEMBER, res.rememberToken); // 1회용 토큰 회전
+                    applyLogin(res, true);
                 })
-                .catch(function () { lsDel(LS_REMEMBER); showLoginScreen(''); });
+                .catch(function () {
+                    lsDel(LS_REMEMBER);
+                    showLoginScreen('자동 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+                });
         }
 
         function doLogout() {
             var token = getToken();
             var rt = lsGet(LS_REMEMBER) || '';
-            setToken(''); lsDel(LS_REMEMBER);
+            setToken(''); lsDel(LS_REMEMBER); lsDel(LS_AUTO_PREF);
             currentUser = null; currentPostData = null; allPosts = [];
 
             if (isGas()) callApi('apiLogout', [token, rt]).catch(function () {});
@@ -1600,10 +1651,24 @@
 
         // ===================== 최초 비밀번호 설정 =====================
         function showSetupScreen() {
+            hideBootScreen();
             document.getElementById('loginScreen').classList.add('hide');
             document.getElementById('setupScreen').classList.remove('hide');
+
+            // 확인 절차는 서버 설정에 따라 달라집니다
+            var nameEl = document.getElementById('setupNameInput');
+            var tempEl = document.getElementById('setupTempInput');
+            document.getElementById('setupNameGroup').style.display = SETUP_CFG.requireName ? '' : 'none';
+            document.getElementById('setupTempGroup').style.display = SETUP_CFG.requireTempPw ? '' : 'none';
+            nameEl.required = !!SETUP_CFG.requireName;
+            tempEl.required = !!SETUP_CFG.requireTempPw;
+            document.getElementById('setupBrandDesc').textContent = SETUP_CFG.requireTempPw
+                ? '인사총무팀에서 받은 임시 비밀번호를 확인한 뒤, 사용할 비밀번호를 직접 정해 주세요.'
+                : '사번과 이름으로 본인 확인 후, 사용할 비밀번호를 직접 정해 주세요.';
+
             document.getElementById('setupIdInput').value = lsGet(LS_SAVED_ID) || '';
-            document.getElementById('setupTempInput').value = '';
+            nameEl.value = '';
+            tempEl.value = '';
             document.getElementById('setupNewInput').value = '';
             document.getElementById('setupConfirmInput').value = '';
             setSetupError('');
@@ -1619,10 +1684,13 @@
 
         function doSetupPassword() {
             var id = document.getElementById('setupIdInput').value.trim();
+            var nm = document.getElementById('setupNameInput').value.trim();
             var temp = document.getElementById('setupTempInput').value;
             var np = document.getElementById('setupNewInput').value;
             var nc = document.getElementById('setupConfirmInput').value;
 
+            if (SETUP_CFG.requireName && !nm) { setSetupError('이름을 입력해 주세요.'); return; }
+            if (SETUP_CFG.requireTempPw && !temp) { setSetupError('임시 비밀번호를 입력해 주세요.'); return; }
             if (np !== nc) { setSetupError('비밀번호가 서로 일치하지 않습니다.'); return; }
 
             var failed = checkPwRules(np, id, '').filter(function (r) { return !r.ok; });
@@ -1632,11 +1700,17 @@
             var btn = document.getElementById('setupSubmitBtn');
             btn.textContent = '설정 중...'; btn.disabled = true;
 
-            callApi('apiSetupPassword', [id, temp, np])
+            var auto = document.getElementById('setupAutoChk').checked;
+            if (auto) lsSet(LS_AUTO_PREF, 'Y'); else lsDel(LS_AUTO_PREF);
+            lsSet(LS_SAVED_ID, id);
+
+            callApi('apiSetupPassword', [{
+                userId: id, name: nm, tempPassword: temp, newPassword: np, remember: auto
+            }])
                 .then(function (res) {
+                    if (res.rememberToken) lsSet(LS_REMEMBER, res.rememberToken);
                     document.getElementById('setupScreen').classList.add('hide');
                     applyLogin(res);
-                    showToast('비밀번호가 설정되었습니다. ' + res.name + '님, 환영합니다.');
                 })
                 .catch(function (e) { setSetupError(e.message); })
                 .then(function () { btn.textContent = '설정하고 시작하기'; btn.disabled = false; });
@@ -1656,13 +1730,16 @@
             var btn = document.getElementById('pwChangeSubmitBtn');
             btn.textContent = '변경 중...'; btn.disabled = true;
 
-            callApi('apiChangeMyPassword', [getToken(), cur, np])
+            var keepAuto = lsGet(LS_AUTO_PREF) === 'Y';
+
+            callApi('apiChangeMyPassword', [getToken(), cur, np, keepAuto])
                 .then(function (res) {
                     setToken(res.token);
-                    lsDel(LS_REMEMBER);
+                    if (res.rememberToken) lsSet(LS_REMEMBER, res.rememberToken);
+                    else lsDel(LS_REMEMBER);
                     pwChangeForced = false;
                     document.getElementById('pwChangeModal').classList.remove('show');
-                    showToast('비밀번호가 변경되었습니다. 자동 로그인은 다시 설정해 주세요.');
+                    showToast('비밀번호가 변경되었습니다.');
                 })
                 .catch(function (e) { showToast(e.message, true); })
                 .then(function () { btn.textContent = '변경하기'; btn.disabled = false; });

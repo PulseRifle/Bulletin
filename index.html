@@ -60,11 +60,13 @@
         /* ============ 로그인 화면 ============ */
         .login-screen {
             position: fixed; inset: 0; z-index: 900;
-            display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+            display: flex; align-items: flex-start; justify-content: center;
+            padding: 1.5rem; overflow-y: auto;   /* 내용이 길어지면 스크롤 */
         }
         .login-screen.hide { display: none; }
 
         .login-box {
+            margin: auto;                        /* 공간이 남으면 세로 가운데 */
             width: 100%; max-width: 900px; display: flex;
             background: var(--surface); border-radius: 18px; overflow: hidden;
             box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.4);
@@ -358,7 +360,62 @@
                 </form>
 
                 <div class="form-hint" style="margin-top:1.2rem; text-align:center;">
+                    처음 접속하시나요?
+                    <a href="#" onclick="event.preventDefault(); showSetupScreen();" style="color:var(--brand-strong); font-weight:600;">비밀번호 설정하기</a>
+                </div>
+                <div class="form-hint" style="margin-top:0.5rem; text-align:center;">
                     계정 발급·비밀번호 초기화는 인사총무팀으로 문의해 주세요.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== 최초 비밀번호 설정 화면 ===================== -->
+    <div class="login-screen hide" id="setupScreen">
+        <div class="login-box">
+            <div class="login-brand">
+                <h1>최초 접속<br>비밀번호 설정</h1>
+                <p>인사총무팀에서 받은 임시 비밀번호를 확인한 뒤, 본인이 사용할 비밀번호를 직접 정해 주세요.</p>
+                <ul>
+                    <li><span style="color:var(--brand-strong);">•</span> 설정이 끝나면 바로 게시판으로 들어갑니다</li>
+                    <li><span style="color:var(--brand-strong);">•</span> 임시 비밀번호는 발급 후 72시간까지만 유효합니다</li>
+                    <li><span style="color:var(--brand-strong);">•</span> 기한이 지났다면 인사총무팀에 재발급을 요청하세요</li>
+                </ul>
+            </div>
+
+            <div class="login-form">
+                <h2>비밀번호 설정</h2>
+                <div class="sub">처음 접속하는 계정만 이용할 수 있습니다.</div>
+
+                <div class="login-error" id="setupError"></div>
+
+                <form onsubmit="event.preventDefault(); doSetupPassword();">
+                    <div class="form-group">
+                        <label for="setupIdInput">사번</label>
+                        <input type="text" id="setupIdInput" class="form-control" required maxlength="50" autocomplete="username" placeholder="사번 입력" oninput="onSetupPwInput()">
+                    </div>
+                    <div class="form-group">
+                        <label for="setupTempInput">임시 비밀번호</label>
+                        <input type="password" id="setupTempInput" class="form-control" required maxlength="100" autocomplete="one-time-code" placeholder="발급받은 임시 비밀번호">
+                    </div>
+                    <div class="form-group">
+                        <label for="setupNewInput">사용할 비밀번호</label>
+                        <input type="password" id="setupNewInput" class="form-control" required maxlength="100" autocomplete="new-password" oninput="onSetupPwInput()">
+                        <div class="pw-meter"><div id="setupMeterBar"></div></div>
+                        <div class="pw-meter-label" id="setupMeterLabel">비밀번호를 입력해 주세요.</div>
+                        <ul class="pw-rules" id="setupRules"></ul>
+                    </div>
+                    <div class="form-group">
+                        <label for="setupConfirmInput">비밀번호 확인</label>
+                        <input type="password" id="setupConfirmInput" class="form-control" required maxlength="100" autocomplete="new-password" oninput="onSetupPwInput()">
+                        <div class="form-hint" id="setupMatchHint"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;" id="setupSubmitBtn">설정하고 시작하기</button>
+                </form>
+
+                <div class="form-hint" style="margin-top:1.2rem; text-align:center;">
+                    <a href="#" onclick="event.preventDefault(); showLoginScreen('');" style="color:var(--brand-strong); font-weight:600;">로그인 화면으로 돌아가기</a>
                 </div>
             </div>
         </div>
@@ -548,7 +605,7 @@
             </div>
             <form onsubmit="event.preventDefault(); doChangePassword();">
                 <div id="pwChangeNotice" style="display:none; background:#FFF3E0; border:1px solid #FFE0B2; color:#E65100; padding:0.9rem; border-radius:8px; font-size:0.9rem; margin-bottom:1.2rem; word-break:keep-all;">
-                    임시 비밀번호로 로그인했습니다. 계속하려면 새 비밀번호를 설정해 주세요.
+                    비밀번호를 변경해야 계속 사용할 수 있습니다. 새 비밀번호를 설정해 주세요.
                 </div>
                 <div class="form-group">
                     <label>현재 비밀번호</label>
@@ -845,6 +902,7 @@
         // ===================== 로그인 화면 =====================
         function showLoginScreen(errMsg) {
             document.getElementById('loginScreen').classList.remove('hide');
+            document.getElementById('setupScreen').classList.add('hide');
             document.getElementById('topBar').style.display = 'none';
             document.getElementById('appWrapper').classList.add('locked');
             document.getElementById('appWrapper').classList.remove('view-mode');
@@ -1453,11 +1511,11 @@
          * 비밀번호 규칙 검사 (서버 _validatePasswordPolicy 와 같은 기준).
          * 화면 검사는 편의 기능이며, 최종 판정은 서버가 합니다.
          */
-        function checkPwRules(pw) {
+        function checkPwRules(pw, userId, userName) {
             var min = PW_POLICY.minLength || 8;
             var lower = String(pw || '').toLowerCase();
-            var uid = currentUser ? String(currentUser.userId || '').toLowerCase() : '';
-            var name = currentUser ? String(currentUser.name || '').toLowerCase() : '';
+            var uid = String(userId !== undefined ? userId : (currentUser ? currentUser.userId : '') || '').toLowerCase();
+            var name = String(userName !== undefined ? userName : (currentUser ? currentUser.name : '') || '').toLowerCase();
 
             function hasSequence(t) {
                 for (var i = 0; i + 3 < t.length; i++) {
@@ -1491,12 +1549,9 @@
             return score; // 0~5
         }
 
-        function onNewPwInput() {
-            var pw = document.getElementById('newPwInput').value;
-            var nc = document.getElementById('newPwConfirm').value;
-            var rules = checkPwRules(pw);
-
-            var ul = document.getElementById('pwRules');
+        /** 규칙 체크리스트·강도 막대·일치 여부를 지정한 요소에 그립니다 */
+        function renderPwFeedback(pw, confirmPw, rules, ids) {
+            var ul = document.getElementById(ids.rules);
             ul.innerHTML = '';
             rules.forEach(function (r) {
                 var li = document.createElement('li');
@@ -1512,16 +1567,79 @@
             var colors = ['#d32f2f', '#d32f2f', '#E65100', '#F9A825', '#7CB342', '#2E7D32'];
             var labels = ['비밀번호를 입력해 주세요.', '매우 약함', '약함', '보통', '강함', '매우 강함'];
 
-            var bar = document.getElementById('pwMeterBar');
+            var bar = document.getElementById(ids.bar);
             bar.style.width = pct + '%';
             bar.style.background = colors[score];
-            document.getElementById('pwMeterLabel').textContent =
+            document.getElementById(ids.label).textContent =
                 pw.length === 0 ? labels[0] : ('강도: ' + labels[score] + (allOk ? '' : ' — 아래 조건을 확인해 주세요'));
 
-            var hint = document.getElementById('pwMatchHint');
-            if (!nc) { hint.textContent = ''; hint.style.color = ''; }
-            else if (nc === pw) { hint.textContent = '✓ 일치합니다'; hint.style.color = '#2E7D32'; }
+            var hint = document.getElementById(ids.hint);
+            if (!confirmPw) { hint.textContent = ''; hint.style.color = ''; }
+            else if (confirmPw === pw) { hint.textContent = '✓ 일치합니다'; hint.style.color = '#2E7D32'; }
             else { hint.textContent = '✕ 일치하지 않습니다'; hint.style.color = '#b71c1c'; }
+        }
+
+        /** 비밀번호 변경 모달용 */
+        function onNewPwInput() {
+            var pw = document.getElementById('newPwInput').value;
+            var nc = document.getElementById('newPwConfirm').value;
+            renderPwFeedback(pw, nc, checkPwRules(pw), {
+                rules: 'pwRules', bar: 'pwMeterBar', label: 'pwMeterLabel', hint: 'pwMatchHint'
+            });
+        }
+
+        /** 최초 설정 화면용 */
+        function onSetupPwInput() {
+            var uid = document.getElementById('setupIdInput').value.trim();
+            var pw = document.getElementById('setupNewInput').value;
+            var nc = document.getElementById('setupConfirmInput').value;
+            renderPwFeedback(pw, nc, checkPwRules(pw, uid, ''), {
+                rules: 'setupRules', bar: 'setupMeterBar', label: 'setupMeterLabel', hint: 'setupMatchHint'
+            });
+        }
+
+        // ===================== 최초 비밀번호 설정 =====================
+        function showSetupScreen() {
+            document.getElementById('loginScreen').classList.add('hide');
+            document.getElementById('setupScreen').classList.remove('hide');
+            document.getElementById('setupIdInput').value = lsGet(LS_SAVED_ID) || '';
+            document.getElementById('setupTempInput').value = '';
+            document.getElementById('setupNewInput').value = '';
+            document.getElementById('setupConfirmInput').value = '';
+            setSetupError('');
+            onSetupPwInput();
+            setTimeout(function () { document.getElementById('setupIdInput').focus(); }, 150);
+        }
+
+        function setSetupError(msg) {
+            var el = document.getElementById('setupError');
+            el.textContent = msg || '';
+            el.className = 'login-error' + (msg ? ' show' : '');
+        }
+
+        function doSetupPassword() {
+            var id = document.getElementById('setupIdInput').value.trim();
+            var temp = document.getElementById('setupTempInput').value;
+            var np = document.getElementById('setupNewInput').value;
+            var nc = document.getElementById('setupConfirmInput').value;
+
+            if (np !== nc) { setSetupError('비밀번호가 서로 일치하지 않습니다.'); return; }
+
+            var failed = checkPwRules(np, id, '').filter(function (r) { return !r.ok; });
+            if (failed.length) { setSetupError(failed[0].text + ' — 조건을 확인해 주세요.'); return; }
+
+            setSetupError('');
+            var btn = document.getElementById('setupSubmitBtn');
+            btn.textContent = '설정 중...'; btn.disabled = true;
+
+            callApi('apiSetupPassword', [id, temp, np])
+                .then(function (res) {
+                    document.getElementById('setupScreen').classList.add('hide');
+                    applyLogin(res);
+                    showToast('비밀번호가 설정되었습니다. ' + res.name + '님, 환영합니다.');
+                })
+                .catch(function (e) { setSetupError(e.message); })
+                .then(function () { btn.textContent = '설정하고 시작하기'; btn.disabled = false; });
         }
 
         function doChangePassword() {
@@ -1574,17 +1692,27 @@
 
                         var state = '';
                         if (isMe) state += '<span class="badge badge-type">본인</span> ';
+                        if (u.fromAdminSheet) state += '<span class="badge badge-board-notice">시트관리</span> ';
                         if (!u.active) state += '<span class="badge badge-lock">중지</span> ';
                         if (u.locked) state += '<span class="badge badge-lock">대기중</span> ';
                         if (u.tempExpired) state += '<span class="badge badge-lock">임시만료</span> ';
                         else if (u.mustChangePw) state += '<span class="badge status-wait">변경필요</span>';
 
                         var uid = String(u.userId).replace(/'/g, '');
-                        var actions = isMe
-                            ? '<button class="btn btn-secondary btn-sm" onclick="openPwChangeModal(false)">비밀번호 변경</button>'
-                            : '<button class="btn btn-danger btn-sm" onclick="resetUserPw(\'' + uid + '\')">비밀번호 초기화</button>' +
+                        var actions;
+
+                        if (u.fromAdminSheet) {
+                            // 관리자 계정은 스프레드시트에서 직접 관리합니다
+                            actions = isMe
+                                ? '<button class="btn btn-secondary btn-sm" onclick="openPwChangeModal(false)">비밀번호 변경</button>'
+                                : '<span style="color:var(--text-muted); font-size:0.82rem;">관리자_비밀번호 시트에서 수정</span>';
+                        } else if (isMe) {
+                            actions = '<button class="btn btn-secondary btn-sm" onclick="openPwChangeModal(false)">비밀번호 변경</button>';
+                        } else {
+                            actions = '<button class="btn btn-danger btn-sm" onclick="resetUserPw(\'' + uid + '\')">비밀번호 초기화</button>' +
                               (u.locked ? ' <button class="btn btn-secondary btn-sm" onclick="unlockUser(\'' + uid + '\')">대기 해제</button>' : '') +
                               ' <button class="btn btn-secondary btn-sm" onclick="toggleUserActive(\'' + uid + '\')">' + (u.active ? '사용 중지' : '사용 재개') + '</button>';
+                        }
 
                         tr.innerHTML =
                             '<td>' + esc(u.userId) + '</td>' +

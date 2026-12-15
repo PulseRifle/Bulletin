@@ -819,6 +819,9 @@
                     throw new Error('세션이 만료되었습니다. 다시 로그인해 주세요.');
                 }
                 if (msg.indexOf('FORBIDDEN') > -1) throw new Error('이 기능을 사용할 권한이 없습니다.');
+                if (msg.indexOf('허용되지 않은 요청') > -1) {
+                    throw new Error('서버가 이 기능을 아직 모릅니다. Apps Script 를 새 버전으로 재배포해 주세요.');
+                }
                 throw new Error(msg);
             })
             .catch(function (e) {
@@ -962,9 +965,24 @@
         }
 
         function setLoginError(msg) {
-            var el = document.getElementById('loginError');
+            showScreenError('loginError', msg);
+        }
+
+        /**
+         * 로그인·설정 화면의 오류 표시.
+         * 안내문이 폼 위쪽에 있어 스크롤 위치에 따라 보이지 않을 수 있으므로,
+         * 해당 위치로 스크롤하고 토스트로도 함께 알립니다.
+         */
+        function showScreenError(elId, msg) {
+            var el = document.getElementById(elId);
+            if (!el) return;
             el.textContent = msg || '';
             el.className = 'login-error' + (msg ? ' show' : '');
+            if (!msg) return;
+
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+            showToast(msg, true);
         }
 
         function hideLoginScreen() {
@@ -1677,9 +1695,7 @@
         }
 
         function setSetupError(msg) {
-            var el = document.getElementById('setupError');
-            el.textContent = msg || '';
-            el.className = 'login-error' + (msg ? ' show' : '');
+            showScreenError('setupError', msg);
         }
 
         function doSetupPassword() {

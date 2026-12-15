@@ -9,6 +9,8 @@
            curl -sL "<위 URL>" | openssl dgst -sha384 -binary | openssl base64 -A -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
           crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- 설정값(API 주소 등)은 config.js 에서 읽습니다 -->
+    <script src="config.js"></script>
     <style>
         :root {
             /* 주 색상 #C9BEAA 기반 팔레트
@@ -612,15 +614,11 @@
 
     <script>
         // =====================================================
-        //  설정 — 배포 후 아래 두 값만 바꾸면 됩니다
+        //  설정 — 값은 config.js 에서 읽어옵니다 (이 파일은 수정 불필요)
         // =====================================================
-
-        /** Apps Script 웹앱 배포 URL (.../exec 로 끝나야 합니다) */
-        var API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
-
-        /** 배경 이미지 — 저장소 안의 경로. 쓰지 않으려면 '' 로 두세요 */
-        var BG_IMAGE_URL = 'assets/bg.jpg';
-
+        var CFG = window.APP_CONFIG || {};
+        var API_URL = CFG.API_URL || '';
+        var BG_IMAGE_URL = (CFG.BG_IMAGE_URL === undefined) ? 'assets/bg.jpg' : CFG.BG_IMAGE_URL;
         // =====================================================
 
         // ===================== 상태 =====================
@@ -656,9 +654,11 @@
         function setToken(t) { if (t) ssSet(SS_TOKEN, t); else ssDel(SS_TOKEN); }
 
         // ===================== 유틸 =====================
-        /** API 주소가 설정되어 있는지 */
+        /** API 주소가 올바르게 설정되어 있는지 */
         function isGas() {
-            return !!API_URL && API_URL.indexOf('PASTE_YOUR') === -1;
+            return typeof API_URL === 'string' &&
+                   API_URL.indexOf('https://script.google.com/') === 0 &&
+                   /\/exec$/.test(API_URL);
         }
 
         function esc(s) {
@@ -684,7 +684,7 @@
          */
         function callApi(fnName, args) {
             if (!isGas()) {
-                return Promise.reject(new Error('API 주소가 설정되지 않았습니다. index.html 상단의 API_URL 을 확인해 주세요.'));
+                return Promise.reject(new Error('API 주소가 설정되지 않았습니다. config.js 의 API_URL 을 확인해 주세요.'));
             }
 
             return fetch(API_URL, {
@@ -793,7 +793,10 @@
         /** API 주소 미설정 시 로그인 화면에 안내 */
         function checkApiConfigured() {
             if (isGas()) return true;
-            showLoginScreen('API 주소가 설정되지 않았습니다. index.html 상단의 API_URL 에 Apps Script 배포 URL(.../exec)을 입력해 주세요.');
+            var reason = !window.APP_CONFIG
+                ? 'config.js 를 불러오지 못했습니다. index.html 과 같은 위치에 있는지 확인해 주세요.'
+                : 'config.js 의 API_URL 이 올바르지 않습니다. Apps Script 배포 URL(.../exec)을 입력해 주세요.';
+            showLoginScreen(reason);
             document.getElementById('loginSubmitBtn').disabled = true;
             return false;
         }

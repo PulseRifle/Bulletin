@@ -10,6 +10,6 @@ window.APP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbwtu7sk5uiY0HCXhRE2ZQ4ZGJTT6C_jEThXDX5SWFL3j3fkz_cF9qeORssbM19tJYc3/exec',
 
   /** 배경 이미지 경로 (index.html 기준 상대경로). 사용하지 않으려면 '' 로 비워 두세요 */
-  BG_IMAGE_URL: '현사옥.jpg'
+  BG_IMAGE_URL: 'bg.jpg'
 
 };

@@ -870,35 +870,57 @@
         // ===================== 배경 =====================
         var bgFailReason = '';
 
-        /**
-         * 저장소에 함께 올린 이미지를 배경으로 사용.
-         * 한글 파일명(현사옥.jpg)처럼 ASCII 가 아닌 경로는 URL 인코딩해서 요청합니다.
-         */
-        function bgImageSrc() {
-            var url = String(BG_IMAGE_URL || '');
-            if (!url) return '';
-            // 이미 인코딩된 경로(%ED.. 등)는 그대로 두고, 한글 등만 인코딩합니다.
-            if (/[^\x00-\x7F]/.test(url)) {
-                try { return encodeURI(url); } catch (e) { return url; }
+        /** 한글 등 ASCII 가 아닌 경로는 URL 인코딩해서 요청합니다 */
+        function encodePath(url) {
+            var u = String(url || '').trim();
+            if (!u) return '';
+            // 이미 인코딩된 경로(%ED.. 등)는 그대로 둡니다
+            if (/[^\x00-\x7F]/.test(u)) {
+                try { return encodeURI(u); } catch (e) { return u; }
             }
-            return url;
+            return u;
         }
 
-        function loadBackground() {
-            var src = bgImageSrc();
-            if (!src) return;
+        /** 설정값을 후보 목록으로 정규화 */
+        function bgCandidates() {
+            var v = BG_IMAGE_URL;
+            var list = Object.prototype.toString.call(v) === '[object Array]' ? v.slice() : [v];
+            return list.map(encodePath).filter(function (u) { return !!u; });
+        }
 
-            var img = new Image();
-            img.onload = function () {
-                document.documentElement.style.setProperty('--bg-image', 'url("' + src + '")');
-                document.body.classList.add('bg-ready');
-            };
-            img.onerror = function () {
-                bgFailReason = '배경 이미지를 찾을 수 없습니다: ' + BG_IMAGE_URL +
-                               ' (파일명·대소문자가 저장소와 정확히 같은지 확인해 주세요)';
-                if (window.console) console.warn('[배경 이미지]', bgFailReason);
-            };
-            img.src = src;
+        /**
+         * 저장소에 함께 올린 이미지를 배경으로 사용.
+         * 후보를 앞에서부터 시도해 먼저 불러와지는 파일을 씁니다.
+         * (한글 파일명은 운영체제에 따라 저장 방식이 달라 404 가 날 수 있어 대비합니다)
+         */
+        function loadBackground() {
+            var list = bgCandidates();
+            if (!list.length) return;
+
+            var tried = [];
+
+            function attempt(i) {
+                if (i >= list.length) {
+                    bgFailReason = '배경 이미지를 찾을 수 없습니다. 시도한 경로: ' + tried.join(', ') +
+                                   ' (파일이 저장소에 올라갔는지, 파일명·대소문자가 같은지 확인해 주세요)';
+                    if (window.console) console.warn('[배경 이미지]', bgFailReason);
+                    return;
+                }
+
+                var src = list[i];
+                tried.push(decodeURIComponent(src));
+
+                var img = new Image();
+                img.onload = function () {
+                    document.documentElement.style.setProperty('--bg-image', 'url("' + src + '")');
+                    document.body.classList.add('bg-ready');
+                    if (window.console) console.info('[배경 이미지] 적용:', decodeURIComponent(src));
+                };
+                img.onerror = function () { attempt(i + 1); };
+                img.src = src;
+            }
+
+            attempt(0);
         }
 
         /** 관리자에게만 배경 이미지 실패 사유를 알림 */

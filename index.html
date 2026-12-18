@@ -184,7 +184,27 @@
             cursor: pointer; min-width: 120px; flex: 0 1 auto;
         }
         .filter-select:focus { outline: none; border-color: var(--primary); background: #fff; }
-        .filter-count { font-size: 0.85rem; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
+        .toggle-chip {
+            padding: 0.42rem 0.85rem; border: 1px solid var(--border); border-radius: 999px;
+            background: #FAFAFA; font-family: inherit; font-size: 0.88rem; color: var(--text-muted);
+            cursor: pointer; white-space: nowrap; font-weight: 600; transition: all 0.2s;
+        }
+        .toggle-chip:hover { border-color: var(--accent); }
+        .toggle-chip.on { background: var(--brand); border-color: var(--brand-hover); color: var(--primary); }
+
+        .save-star {
+            background: none; border: none; cursor: pointer; font-size: 1rem; line-height: 1;
+            color: #C9C2B4; padding: 0 0 0 0.2rem; flex-shrink: 0;
+        }
+        .save-star.on { color: #F9A825; }
+
+        .btn-order {
+            background: #FAFAFA; border: 1px solid var(--border); border-radius: 5px;
+            width: 26px; height: 26px; cursor: pointer; font-family: inherit; font-size: 0.8rem;
+            color: var(--text-muted); line-height: 1; padding: 0; flex-shrink: 0;
+        }
+        .btn-order:hover { background: var(--border); color: var(--primary); }
+        .btn-order:disabled { opacity: 0.35; cursor: default; }
 
         .search-banner {
             display: none; background: #E3F2FD; border: 1px solid #BBDEFB; color: #0D47A1;
@@ -198,20 +218,19 @@
         }
         .group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-        .post-list { display: flex; flex-direction: column; gap: 0.85rem; padding-right: 0.5rem; padding-bottom: 2rem; }
+        .post-list { display: flex; flex-direction: column; gap: 0.45rem; padding-right: 0.5rem; padding-bottom: 2rem; }
 
         .panel::-webkit-scrollbar { width: 6px; }
         .panel::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
 
-        .post-item { background: #fff; border: 1px solid var(--border); padding: 1.1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
-        .post-item.notice { border-left: 4px solid var(--notice); }
-        .post-item.pinned { background: #F3F8FE; }
-        .app-wrapper.view-mode .post-item { padding: 0.9rem; }
+        .post-item { background: #fff; border: 1px solid var(--border); padding: 0.65rem 0.85rem; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .post-item.pinned { background: #FAF7F1; }
+        .app-wrapper.view-mode .post-item { padding: 0.55rem 0.7rem; }
         .post-item:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 
-        .post-meta { display: flex; justify-content: space-between; margin-bottom: 0.55rem; font-size: 0.82rem; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+        .post-meta { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.78rem; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
 
-        .badge { padding: 0.18rem 0.55rem; border-radius: 4px; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+        .badge { padding: 0.1rem 0.45rem; border-radius: 4px; font-weight: 600; font-size: 0.74rem; white-space: nowrap; }
         .badge-board-notice { background: var(--notice); color: #fff; }
         .badge-board-qna { background: var(--brand-strong); color: #fff; }
         .badge-type { background: #F2EDE3; color: var(--primary); border: 1px solid var(--border); }
@@ -223,9 +242,8 @@
         .badge-lock { background: #FFEBEE; color: #b71c1c; border: 1px solid #FFCDD2; }
         .badge-mine { background: #FFF8E1; color: #E65100; border: 1px solid #FFE082; }
 
-        .post-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .post-preview { font-size: 0.88rem; color: #757575; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .post-writer { font-size: 0.8rem; color: #9e9e9e; margin-top: 0.4rem; }
+        .post-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.15rem; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .post-preview { font-size: 0.84rem; color: #757575; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
         .hidden-post { opacity: 0.55; background: #eee; }
 
@@ -258,10 +276,10 @@
 
         .cat-toolbar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
 
-        .cat-tree { display: flex; flex-direction: column; gap: 0.6rem; padding-bottom: 2rem; }
+        .cat-tree { display: flex; flex-direction: column; gap: 0.4rem; padding-bottom: 2rem; }
         .cat-main { border: 1px solid var(--border); border-radius: 8px; background: #fff; overflow: hidden; }
         .cat-row {
-            display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; flex-wrap: wrap;
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; flex-wrap: wrap;
         }
         .cat-row.main-row { background: #F2EDE3; }
         .cat-toggle {
@@ -273,7 +291,7 @@
         .cat-count { font-size: 0.8rem; color: var(--text-muted); }
         .cat-actions { margin-left: auto; display: flex; gap: 0.35rem; flex-wrap: wrap; }
         .cat-subs { border-top: 1px dashed var(--border); }
-        .cat-row.sub-row { padding-left: 2.6rem; border-bottom: 1px solid #F2EDE3; }
+        .cat-row.sub-row { padding-left: 2.4rem; border-bottom: 1px solid #F2EDE3; }
         .cat-row.sub-row:last-child { border-bottom: 0; }
         .cat-empty { padding: 0.75rem 0.9rem 0.75rem 2.6rem; color: var(--text-muted); font-size: 0.88rem; }
 
@@ -367,7 +385,7 @@
         .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.84rem; border-radius: 6px; }
 
         .admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        .admin-table th, .admin-table td { padding: 0.65rem 0.55rem; border-bottom: 1px solid var(--border); text-align: left; }
+        .admin-table th, .admin-table td { padding: 0.42rem 0.5rem; border-bottom: 1px solid var(--border); text-align: left; }
         .admin-table th { background: #FAFAFA; color: var(--primary); font-weight: 700; white-space: nowrap; }
         .table-scroll { overflow-x: auto; max-height: 45vh; }
 
@@ -586,7 +604,8 @@
                     <option value="desc">최신순</option>
                     <option value="asc">오래된순</option>
                 </select>
-                <span class="filter-count" id="filterCount"></span>
+                <button type="button" class="toggle-chip" id="chipSaved" onclick="toggleChip('saved')">★ 저장됨</button>
+                <button type="button" class="toggle-chip" id="chipMine" onclick="toggleChip('mine')">내 게시물</button>
             </div>
 
             <div class="post-list" id="postList">
@@ -675,6 +694,7 @@
 
             <div class="admin-tabs">
                 <button class="admin-tab active" id="tabUsers" onclick="switchAdminTab('users')">계정관리</button>
+                <button class="admin-tab" id="tabPosts" onclick="switchAdminTab('posts')">게시물 관리</button>
                 <button class="admin-tab" id="tabCats" onclick="switchAdminTab('cats')">카테고리</button>
             </div>
 
@@ -703,6 +723,31 @@
                     <div class="form-hint" style="margin-top:0.6rem;">
                         이 값은 지금 한 번만 표시됩니다. 대상자에게 안전한 경로로 전달하세요. 해당 계정은 다음 로그인 시 비밀번호를 반드시 변경해야 합니다.
                     </div>
+                </div>
+            </div>
+
+            <!-- 게시물 관리 -->
+            <div class="admin-tabpane" id="panePosts" style="display:none;">
+                <div class="search-bar" style="margin-bottom:0.8rem;">
+                    <input type="text" id="postSearchInput" maxlength="100" placeholder="제목 검색" onkeypress="if(event.key === 'Enter') loadManagePosts()">
+                    <select id="postBoardFilter" class="filter-select" onchange="loadManagePosts()">
+                        <option value="">전체 게시판</option>
+                        <option value="공지사항">공지사항</option>
+                        <option value="Q&A">Q&amp;A</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadManagePosts()">검색</button>
+                </div>
+                <div class="editor-hint" style="margin:0 0 0.8rem;">체크한 글이 목록 맨 위에 고정됩니다. 화살표로 고정 글의 순서를 바꿀 수 있습니다.</div>
+
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th style="width:70px;">고정</th><th style="width:90px;">순서</th><th>게시판</th><th>분류</th><th>제목</th><th style="width:110px;">작성일</th></tr>
+                        </thead>
+                        <tbody id="managePostBody">
+                            <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -883,6 +928,8 @@
         var removeFileFlag = false;
         var pwChangeForced = false;
         var lastSearchKeyword = '';
+        var chipSaved = false;   // ★ 저장됨만 보기
+        var chipMine = false;    // 내 게시물만 보기
 
         var BOARD_NOTICE = '공지사항';
         var BOARD_QNA = 'Q&A';
@@ -1429,6 +1476,15 @@
             applyFilters();
         }
 
+        function toggleChip(which) {
+            if (which === 'saved') chipSaved = !chipSaved;
+            else chipMine = !chipMine;
+
+            document.getElementById('chipSaved').className = 'toggle-chip' + (chipSaved ? ' on' : '');
+            document.getElementById('chipMine').className = 'toggle-chip' + (chipMine ? ' on' : '');
+            applyFilters();
+        }
+
         function clearSearch() {
             document.getElementById('searchInput').value = '';
             searchData();
@@ -1480,58 +1536,46 @@
             var list = allPosts.slice();
             if (cat) list = list.filter(function (p) { return p.카테고리 === cat; });
             if (sub) list = list.filter(function (p) { return p.소분류 === sub; });
+            if (chipSaved) list = list.filter(function (p) { return !!p.saved; });
+            if (chipMine) list = list.filter(function (p) { return !!p.isMine; });
 
             function byDate(a, b) {
                 var x = String(a.작성일시 || ''), y = String(b.작성일시 || '');
                 return sort === 'asc' ? (x < y ? -1 : x > y ? 1 : 0) : (x > y ? -1 : x < y ? 1 : 0);
             }
 
-            var notices = list.filter(function (p) { return p.게시판구분 === BOARD_NOTICE; });
-            var qna = list.filter(function (p) { return p.게시판구분 !== BOARD_NOTICE; });
+            // 고정된 글만 위로, 나머지는 선택한 정렬 순서
+            var pinned = list.filter(function (p) { return p.고정여부 === 'Y'; });
+            var rest = list.filter(function (p) { return p.고정여부 !== 'Y'; });
 
-            notices.sort(function (a, b) {
-                var ap = a.고정여부 === 'Y' ? 0 : 1, bp = b.고정여부 === 'Y' ? 0 : 1;
-                if (ap !== bp) return ap - bp;
+            pinned.sort(function (a, b) {
+                var ao = Number(a.고정순서) || 0, bo = Number(b.고정순서) || 0;
+                if (ao !== bo) return ao - bo;
                 return byDate(a, b);
             });
-            qna.sort(byDate);
+            rest.sort(byDate);
 
-            document.getElementById('filterCount').textContent =
-                '공지 ' + notices.length + ' · Q&A ' + qna.length + ' (총 ' + list.length + '건)';
-
-            renderList(notices, qna);
+            renderList(pinned.concat(rest));
         }
 
-        function renderList(notices, qna) {
+        function renderList(items) {
             var listEl = document.getElementById('postList');
             listEl.innerHTML = '';
 
-            if (notices.length === 0 && qna.length === 0) {
-                listEl.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">조회 가능한 게시물이 없습니다.</div>';
+            if (!items.length) {
+                var msg = (chipSaved || chipMine)
+                    ? '조건에 맞는 게시물이 없습니다.'
+                    : '조회 가능한 게시물이 없습니다.';
+                listEl.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">' + msg + '</div>';
                 return;
             }
-
-            if (notices.length) {
-                listEl.appendChild(groupLabel('공지사항'));
-                notices.forEach(function (item) { listEl.appendChild(postCard(item)); });
-            }
-            if (qna.length) {
-                listEl.appendChild(groupLabel('Q&A'));
-                qna.forEach(function (item) { listEl.appendChild(postCard(item)); });
-            }
-        }
-
-        function groupLabel(text) {
-            var d = document.createElement('div');
-            d.className = 'group-label';
-            d.textContent = text;
-            return d;
+            items.forEach(function (item) { listEl.appendChild(postCard(item)); });
         }
 
         function postCard(item) {
             var isNotice = item.게시판구분 === BOARD_NOTICE;
             var div = document.createElement('div');
-            div.className = 'post-item' + (isNotice ? ' notice' : '') + (item.고정여부 === 'Y' ? ' pinned' : '');
+            div.className = 'post-item' + (item.고정여부 === 'Y' ? ' pinned' : '');
             if (item.숨김여부 === 'Y') div.classList.add('hidden-post');
             div.onclick = function () { openDetail(item); };
 
@@ -1540,21 +1584,61 @@
             var pinIcon = item.고정여부 === 'Y' ? '📌 ' : '';
             var dateStr = String(item.작성일시 || '').substring(0, 10);
 
-            div.innerHTML =
-                '<div class="post-meta">' +
-                    '<div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">' +
-                        '<span class="badge ' + (isNotice ? 'badge-board-notice' : 'badge-board-qna') + '">' + esc(item.게시판구분) + '</span>' +
-                        '<span class="badge badge-category">' + esc(item.카테고리) + '</span>' +
-                        (item.소분류 ? '<span class="badge badge-sub">' + esc(item.소분류) + '</span>' : '') +
-                        '<span class="badge ' + statusClass + '">' + esc(item.상태) + '</span>' +
-                        (item.isMine ? '<span class="badge badge-mine">내 글</span>' : '') +
-                    '</div>' +
-                    '<span style="color:#9e9e9e;">' + esc(dateStr) + '</span>' +
-                '</div>' +
-                '<div class="post-title">' + (item.숨김여부 === 'Y' ? '🔒 ' : '') + pinIcon + attachIcon + esc(item.제목) + '</div>' +
-                '<div class="post-preview">' + esc(bodyPreview(item.내용, item.본문형식)) + '</div>' +
-                '<div class="post-writer">' + esc(item.작성자표시 || '-') + '</div>';
+            var meta = document.createElement('div');
+            meta.className = 'post-meta';
+            meta.innerHTML =
+                '<div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">' +
+                    '<span class="badge ' + (isNotice ? 'badge-board-notice' : 'badge-board-qna') + '">' + esc(item.게시판구분) + '</span>' +
+                    '<span class="badge badge-category">' + esc(item.카테고리) + '</span>' +
+                    (item.소분류 ? '<span class="badge badge-sub">' + esc(item.소분류) + '</span>' : '') +
+                    '<span class="badge ' + statusClass + '">' + esc(item.상태) + '</span>' +
+                    (item.isMine ? '<span class="badge badge-mine">내 글</span>' : '') +
+                '</div>';
+
+            var right = document.createElement('div');
+            right.style.cssText = 'display:flex; align-items:center; gap:0.3rem;';
+            right.innerHTML = '<span style="color:#9e9e9e;">' + esc(dateStr) + '</span>';
+
+            var star = document.createElement('button');
+            star.type = 'button';
+            star.className = 'save-star' + (item.saved ? ' on' : '');
+            star.title = item.saved ? '저장 취소' : '저장';
+            star.textContent = item.saved ? '★' : '☆';
+            star.onclick = function (ev) { ev.stopPropagation(); toggleBookmark(item, star); };
+            right.appendChild(star);
+            meta.appendChild(right);
+
+            var titleEl = document.createElement('div');
+            titleEl.className = 'post-title';
+            titleEl.innerHTML = (item.숨김여부 === 'Y' ? '🔒 ' : '') + pinIcon + attachIcon + esc(item.제목);
+
+            var prev = document.createElement('div');
+            prev.className = 'post-preview';
+            prev.textContent = bodyPreview(item.내용, item.본문형식);
+
+            div.appendChild(meta);
+            div.appendChild(titleEl);
+            div.appendChild(prev);
             return div;
+        }
+
+        /** 게시물 저장 / 저장 취소 */
+        function toggleBookmark(item, starEl) {
+            if (!isGas()) { showToast('로컬 모드에서는 저장할 수 없습니다.', true); return; }
+
+            callApi('apiToggleBookmark', [getToken(), { id: item.ID }])
+                .then(function (res) {
+                    item.saved = !!res.saved;
+                    if (starEl) {
+                        starEl.className = 'save-star' + (item.saved ? ' on' : '');
+                        starEl.textContent = item.saved ? '★' : '☆';
+                        starEl.title = item.saved ? '저장 취소' : '저장';
+                    }
+                    showToast(item.saved ? '저장했습니다.' : '저장을 취소했습니다.');
+                    if (chipSaved) applyFilters();
+                    if (currentPostData && currentPostData.ID === item.ID) renderDetailActions();
+                })
+                .catch(function (e) { showToast(e.message, true); });
         }
 
         // ===================== 상세 =====================
@@ -1622,19 +1706,22 @@
             var isNotice = item.게시판구분 === BOARD_NOTICE;
             var canModify = isAdmin || item.canModify;
 
+            var saveBtn = '<button class="btn btn-secondary" onclick="toggleBookmark(currentPostData)">' +
+                          (item.saved ? '★ 저장 취소' : '☆ 저장') + '</button>';
+
             if (isNotice && !isAdmin) {
-                el.innerHTML = '<span style="color:var(--text-muted); font-size:0.9rem;">공지사항은 인사총무팀만 수정할 수 있습니다.</span>';
+                el.innerHTML = saveBtn +
+                    '<span style="color:var(--text-muted); font-size:0.9rem; align-self:center;">공지사항은 인사총무팀만 수정할 수 있습니다.</span>';
                 return;
             }
             if (!canModify) {
-                el.innerHTML = '<span style="color:var(--text-muted); font-size:0.9rem;">본인이 작성한 글만 수정·삭제할 수 있습니다.</span>';
+                el.innerHTML = saveBtn +
+                    '<span style="color:var(--text-muted); font-size:0.9rem; align-self:center;">본인이 작성한 글만 수정·삭제할 수 있습니다.</span>';
                 return;
             }
 
-            var html = '';
-            if (isAdmin && isNotice) {
-                html += '<button class="btn btn-secondary" onclick="togglePin()">' + (item.고정여부 === 'Y' ? '고정 해제' : '상단 고정') + '</button>';
-            }
+            var html = '<button class="btn btn-secondary" onclick="toggleBookmark(currentPostData)">' +
+                       (item.saved ? '★ 저장 취소' : '☆ 저장') + '</button>';
             if (item.숨김여부 === 'Y') html += '<button class="btn btn-secondary" onclick="unhidePost()">숨김 해제</button>';
             else html += '<button class="btn btn-secondary" onclick="hidePost()">숨김 처리</button>';
 
@@ -1716,13 +1803,6 @@
             var id = currentPostData.ID;
             withLegacyRetry(function (pw) { return callApi('apiDeletePost', [getToken(), { id: id, password: pw }]); })
                 .then(function (r) { if (r) { showToast('삭제되었습니다.'); closeDetail(); searchData(); } })
-                .catch(function (e) { showToast(e.message, true); });
-        }
-
-        function togglePin() {
-            if (!currentPostData) return;
-            callApi('apiTogglePin', [getToken(), { id: currentPostData.ID }])
-                .then(function (res) { showToast(res.pinned ? '상단에 고정되었습니다.' : '고정이 해제되었습니다.'); closeDetail(); searchData(); })
                 .catch(function (e) { showToast(e.message, true); });
         }
 
@@ -2132,14 +2212,110 @@
 
         function switchAdminTab(tab) {
             adminTab = tab;
-            var isUsers = tab === 'users';
-            document.getElementById('tabUsers').className = 'admin-tab' + (isUsers ? ' active' : '');
-            document.getElementById('tabCats').className = 'admin-tab' + (isUsers ? '' : ' active');
-            document.getElementById('paneUsers').style.display = isUsers ? '' : 'none';
-            document.getElementById('paneCats').style.display = isUsers ? 'none' : '';
+            var panes = { users: 'paneUsers', posts: 'panePosts', cats: 'paneCats' };
+            var tabs = { users: 'tabUsers', posts: 'tabPosts', cats: 'tabCats' };
 
-            if (isUsers) loadUserList();
+            Object.keys(panes).forEach(function (k) {
+                document.getElementById(panes[k]).style.display = (k === tab) ? '' : 'none';
+                document.getElementById(tabs[k]).className = 'admin-tab' + (k === tab ? ' active' : '');
+            });
+
+            if (tab === 'users') loadUserList();
+            else if (tab === 'posts') loadManagePosts();
             else loadCategoryTree();
+        }
+
+        // ===================== 게시물 관리 =====================
+        function loadManagePosts() {
+            var body = document.getElementById('managePostBody');
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>';
+            if (!isGas()) { body.innerHTML = '<tr><td colspan="6" style="text-align:center;">로컬 모드</td></tr>'; return; }
+
+            callApi('apiListManagePosts', [getToken(), {
+                keyword: document.getElementById('postSearchInput').value.trim(),
+                board: document.getElementById('postBoardFilter').value
+            }])
+            .then(function (res) { renderManagePosts(res.posts || []); })
+            .catch(function (e) {
+                body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#b71c1c;">' + esc(e.message) + '</td></tr>';
+            });
+        }
+
+        function renderManagePosts(posts) {
+            var body = document.getElementById('managePostBody');
+            body.innerHTML = '';
+
+            if (!posts.length) {
+                body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">게시물이 없습니다.</td></tr>';
+                return;
+            }
+
+            var pinnedList = posts.filter(function (p) { return p.pinned; });
+
+            posts.forEach(function (post) {
+                var tr = document.createElement('tr');
+                if (post.pinned) tr.style.background = '#FAF7F1';
+
+                // 고정 체크박스
+                var tdPin = document.createElement('td');
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = !!post.pinned;
+                cb.style.cssText = 'width:17px;height:17px;accent-color:var(--brand-strong);cursor:pointer;';
+                cb.onchange = function () { setPinned(post.ID, cb.checked); };
+                tdPin.appendChild(cb);
+
+                // 순서 버튼
+                var tdOrder = document.createElement('td');
+                if (post.pinned) {
+                    var idx = pinnedList.map(function (x) { return x.ID; }).indexOf(post.ID);
+                    tdOrder.appendChild(orderBtn('▲', idx <= 0, function () { movePinned(post.ID, 'up'); }));
+                    tdOrder.appendChild(orderBtn('▼', idx >= pinnedList.length - 1, function () { movePinned(post.ID, 'down'); }));
+                } else {
+                    tdOrder.innerHTML = '<span style="color:#C9C2B4;">-</span>';
+                }
+
+                var tdBoard = document.createElement('td');
+                tdBoard.innerHTML = '<span class="badge ' +
+                    (post.board === BOARD_NOTICE ? 'badge-board-notice' : 'badge-board-qna') + '">' +
+                    esc(post.board) + '</span>';
+
+                var tdCat = document.createElement('td');
+                tdCat.textContent = post.category + (post.sub ? ' > ' + post.sub : '');
+
+                var tdTitle = document.createElement('td');
+                tdTitle.textContent = (post.hidden ? '🔒 ' : '') + post.title;
+
+                var tdDate = document.createElement('td');
+                tdDate.style.whiteSpace = 'nowrap';
+                tdDate.textContent = String(post.created || '').substring(0, 10);
+
+                [tdPin, tdOrder, tdBoard, tdCat, tdTitle, tdDate].forEach(function (td) { tr.appendChild(td); });
+                body.appendChild(tr);
+            });
+        }
+
+        function orderBtn(label, disabled, handler) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn-order';
+            b.textContent = label;
+            b.disabled = !!disabled;
+            b.style.marginRight = '3px';
+            b.onclick = handler;
+            return b;
+        }
+
+        function setPinned(id, pinned) {
+            callApi('apiSetPinned', [getToken(), { id: id, pinned: pinned }])
+                .then(function () { showToast(pinned ? '상단에 고정했습니다.' : '고정을 해제했습니다.'); loadManagePosts(); })
+                .catch(function (e) { showToast(e.message, true); loadManagePosts(); });
+        }
+
+        function movePinned(id, dir) {
+            callApi('apiMovePinned', [getToken(), { id: id, dir: dir }])
+                .then(function () { loadManagePosts(); })
+                .catch(function (e) { showToast(e.message, true); });
         }
 
         // ===================== 카테고리 관리 =====================
@@ -2167,7 +2343,7 @@
                 return;
             }
 
-            tree.forEach(function (main) {
+            tree.forEach(function (main, mi) {
                 var open = catOpen[main.name] !== false;   // 기본 펼침
                 var box = document.createElement('div');
                 box.className = 'cat-main';
@@ -2181,6 +2357,8 @@
 
                 var acts = document.createElement('div');
                 acts.className = 'cat-actions';
+                acts.appendChild(orderBtn('▲', mi <= 0, function () { moveCategory(main.name, '', 'up'); }));
+                acts.appendChild(orderBtn('▼', mi >= tree.length - 1, function () { moveCategory(main.name, '', 'down'); }));
                 acts.appendChild(mkBtn('소분류 추가', 'btn-primary', function () { addSubCategory(main.name); }));
                 acts.appendChild(mkBtn('이름 변경', 'btn-secondary', function () { renameCategory(main.name, ''); }));
                 acts.appendChild(mkBtn('삭제', 'btn-danger', function () { deleteCategory(main.name, '', main.count); }));
@@ -2198,7 +2376,7 @@
                 if (!main.subs.length) {
                     subs.innerHTML = '<div class="cat-empty">소분류가 없습니다.</div>';
                 } else {
-                    main.subs.forEach(function (sub) {
+                    main.subs.forEach(function (sub, si) {
                         var row = document.createElement('div');
                         row.className = 'cat-row sub-row';
                         row.innerHTML =
@@ -2207,6 +2385,8 @@
 
                         var sacts = document.createElement('div');
                         sacts.className = 'cat-actions';
+                        sacts.appendChild(orderBtn('▲', si <= 0, function () { moveCategory(main.name, sub.name, 'up'); }));
+                        sacts.appendChild(orderBtn('▼', si >= main.subs.length - 1, function () { moveCategory(main.name, sub.name, 'down'); }));
                         sacts.appendChild(mkBtn('이름 변경', 'btn-secondary', function () { renameCategory(main.name, sub.name); }));
                         sacts.appendChild(mkBtn('삭제', 'btn-danger', function () { deleteCategory(main.name, sub.name, sub.count); }));
                         row.appendChild(sacts);
@@ -2218,6 +2398,12 @@
                 box.appendChild(subs);
                 el.appendChild(box);
             });
+        }
+
+        function moveCategory(main, sub, dir) {
+            callApi('apiMoveCategory', [getToken(), { main: main, sub: sub, dir: dir }])
+                .then(function () { afterCategoryChange(); })
+                .catch(function (e) { showToast(e.message, true); });
         }
 
         function mkBtn(label, cls, handler) {

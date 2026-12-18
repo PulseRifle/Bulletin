@@ -127,7 +127,7 @@
 
         /* ============ 상단 바 ============ */
         .top-bar {
-            width: 100%; max-width: 1400px;
+            width: 100%; max-width: none;
             display: flex; justify-content: flex-end; align-items: center;
             gap: 0.5rem; margin-bottom: 10px; flex-wrap: wrap;
         }
@@ -144,7 +144,7 @@
 
         /* ============ 본문 ============ */
         .app-wrapper {
-            display: flex; width: 100%; max-width: 1400px;
+            display: flex; width: 100%; max-width: none;
             height: 85vh; min-height: 700px;
             background: var(--surface); border: 1px solid rgba(255,255,255,0.4);
             border-radius: var(--radius); box-shadow: var(--shadow);
@@ -179,10 +179,18 @@
 
         .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1.1rem; align-items: center; flex-wrap: wrap; }
         .filter-select {
-            padding: 0.52rem 0.75rem; border: 1px solid var(--border); border-radius: 8px;
-            background: #FAFAFA; font-family: inherit; font-size: 0.9rem; color: var(--text-main);
-            cursor: pointer; min-width: 120px; flex: 0 1 auto;
+            padding: 0.42rem 0.55rem; border: 1px solid var(--border); border-radius: 8px;
+            background: #FAFAFA; font-family: inherit; font-size: 0.88rem; color: var(--text-main);
+            cursor: pointer; width: auto; min-width: 7.5rem; flex: 0 0 auto;
         }
+        .filter-select:disabled { opacity: 0.55; cursor: not-allowed; }
+        .sort-btn {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 0.42rem 0.7rem; border: 1px solid var(--border); border-radius: 8px;
+            background: #FAFAFA; font-family: inherit; font-size: 0.88rem; font-weight: 600;
+            color: var(--text-main); cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+        }
+        .sort-btn:hover { border-color: var(--accent); }
         .filter-select:focus { outline: none; border-color: var(--primary); background: #fff; }
         .toggle-chip {
             padding: 0.42rem 0.85rem; border: 1px solid var(--border); border-radius: 999px;
@@ -238,6 +246,12 @@
         .badge-sub { background: #F2EDE3; color: var(--text-muted); border: 1px solid var(--border); }
         .status-wait { background: #FFF3E0; color: #E65100; border: 1px solid #FFE0B2; }
         .status-done { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+        .check-done {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 17px; height: 17px; border-radius: 50%;
+            background: #2E7D32; color: #fff; font-size: 0.68rem; font-weight: 700;
+            flex-shrink: 0; line-height: 1;
+        }
         .status-notice { background: #E3F2FD; color: #0D47A1; border: 1px solid #BBDEFB; }
         .badge-lock { background: #FFEBEE; color: #b71c1c; border: 1px solid #FFCDD2; }
         .badge-mine { background: #FFF8E1; color: #E65100; border: 1px solid #FFE082; }
@@ -247,7 +261,14 @@
 
         .hidden-post { opacity: 0.55; background: #eee; }
 
-        .detail-header-actions { display: flex; justify-content: flex-start; margin-bottom: 1.2rem; }
+        .detail-header-actions { display: flex; justify-content: flex-start; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem; }
+        .detail-save {
+            margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 8px;
+            cursor: pointer; font-size: 1.15rem; line-height: 1; color: #C9C2B4;
+            padding: 0.42rem 0.6rem; font-family: inherit; flex-shrink: 0; transition: all 0.2s;
+        }
+        .detail-save:hover { border-color: var(--accent); }
+        .detail-save.on { color: #F9A825; border-color: #F9A825; background: #FFFBF0; }
         .close-detail-btn {
             background: #fff; border: 1px solid var(--border); font-size: 0.95rem; font-weight: 600; color: var(--text-muted);
             cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
@@ -319,6 +340,7 @@
         .answer-section h4 { color: var(--primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
         .answer-content { white-space: pre-wrap; line-height: 1.6; color: #334155; word-break: break-word; }
 
+        .action-note { color: var(--text-muted); font-size: 0.9rem; align-self: center; }
         .detail-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.4rem; flex-wrap: wrap; }
 
         .edit-input { width: 100%; margin-bottom: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 1rem; }
@@ -348,6 +370,9 @@
         .form-control { width: 100%; padding: 0.78rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: #FAFAFA; font-family: inherit; font-size: 1rem; }
         .form-control:focus { outline: none; border-color: var(--primary); background: #fff; }
         textarea.form-control { resize: vertical; min-height: 120px; }
+        #content { min-height: 280px; }
+        .form-row-4 .form-group { min-width: 120px; }
+        .modal-content.wide { max-width: 760px; }
         .form-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem; word-break: keep-all; }
 
         .pw-rules { list-style: none; margin: 0.6rem 0 0; padding: 0.8rem 0.9rem; background: #FAF7F1; border: 1px solid var(--border); border-radius: 8px; }
@@ -600,10 +625,9 @@
                 <select id="filterSub" class="filter-select" onchange="applyFilters()">
                     <option value="">전체 소분류</option>
                 </select>
-                <select id="filterSort" class="filter-select" onchange="applyFilters()">
-                    <option value="desc">최신순</option>
-                    <option value="asc">오래된순</option>
-                </select>
+                <button type="button" class="sort-btn" id="sortBtn" onclick="toggleSort()" title="정렬 순서 바꾸기">
+                    <span id="sortIcon">↓</span><span id="sortLabel">최신순</span>
+                </button>
                 <button type="button" class="toggle-chip" id="chipSaved" onclick="toggleChip('saved')">★ 저장됨</button>
                 <button type="button" class="toggle-chip" id="chipMine" onclick="toggleChip('mine')">내 게시물</button>
             </div>
@@ -619,6 +643,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     목록으로 돌아가기
                 </button>
+                <button type="button" class="detail-save" id="detailSaveBtn" onclick="toggleBookmark(currentPostData)" title="저장">☆</button>
             </div>
 
             <h1 class="detail-title" id="detailTitle"></h1>
@@ -672,9 +697,7 @@
                     <span class="editor-hint" id="answerFormatHint">줄바꿈이 그대로 표시됩니다</span>
                 </div>
                 <textarea id="editAnswerContent" class="edit-textarea" maxlength="10000" placeholder="답변 내용을 입력하세요" style="min-height:120px; background:#fff; border-color:var(--border);"></textarea>
-                <div style="text-align:right;">
-                    <button class="btn btn-primary" onclick="saveAnswer()">답변 등록</button>
-                </div>
+                <div class="form-hint">작성 후 아래 <b>저장</b> 버튼을 눌러 주세요.</div>
             </div>
 
             <div class="detail-actions" id="detailActions"></div>
@@ -742,10 +765,10 @@
                 <div class="table-scroll">
                     <table class="admin-table">
                         <thead>
-                            <tr><th style="width:70px;">고정</th><th style="width:90px;">순서</th><th>게시판</th><th>분류</th><th>제목</th><th style="width:110px;">작성일</th></tr>
+                            <tr><th style="width:60px;">고정</th><th style="width:80px;">순서</th><th style="width:170px;">고정 기간</th><th>게시판</th><th>분류</th><th>제목</th><th style="width:100px;">작성일</th></tr>
                         </thead>
                         <tbody id="managePostBody">
-                            <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>
+                            <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -767,19 +790,17 @@
 
     <!-- ===================== 신규등록 ===================== -->
     <div id="writeModal" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-content wide">
             <div class="modal-header">
                 <h3 id="writeModalTitle">신규등록</h3>
                 <button class="close-btn" onclick="closeWriteModal()">&times;</button>
             </div>
             <form id="qaForm" onsubmit="event.preventDefault(); submitData();">
-                <div class="form-group" id="boardSelectGroup">
-                    <label>게시판</label>
-                    <select id="boardSelect" class="form-control" required onchange="onBoardSelectChange()"></select>
-                    <div class="form-hint" id="boardHint"></div>
-                </div>
-
-                <div class="form-row">
+                <div class="form-row form-row-4">
+                    <div class="form-group" id="boardSelectGroup">
+                        <label>게시판</label>
+                        <select id="boardSelect" class="form-control" required onchange="onBoardSelectChange()"></select>
+                    </div>
                     <div class="form-group">
                         <label>대분류</label>
                         <select id="category" class="form-control" required onchange="onWriteCategoryChange()"></select>
@@ -793,6 +814,7 @@
                         <select id="type" class="form-control" required></select>
                     </div>
                 </div>
+                <div class="form-hint" id="boardHint" style="margin:-0.6rem 0 1rem;"></div>
 
                 <div class="form-group">
                     <label>제목</label>
@@ -811,15 +833,36 @@
                     <textarea id="content" class="form-control" required maxlength="10000" placeholder="내용을 입력해 주세요. 개인을 특정할 수 있는 정보는 자제 바랍니다."></textarea>
                 </div>
 
-                <div class="check-row" id="writeOptionRow">
-                    <label class="check-item" id="anonWrap"><input type="checkbox" id="anonChk"> 익명으로 작성</label>
-                    <label class="check-item" id="pinWrap" style="display:none;"><input type="checkbox" id="pinChk"> 상단 고정</label>
+                <div class="form-row" style="align-items:flex-end;">
+                    <div class="form-group" style="flex:0 0 auto; min-width:0;">
+                        <label>&nbsp;</label>
+                        <div class="check-row" style="margin:0; height:42px; align-items:center;">
+                            <label class="check-item" id="anonWrap"><input type="checkbox" id="anonChk"> 익명으로 작성</label>
+                        </div>
+                    </div>
+                    <div class="form-group" style="flex:1 1 240px;">
+                        <label>첨부파일 <span style="font-weight:400; color:var(--text-muted);">(최대 10MB)</span></label>
+                        <input type="file" id="attachment" class="form-control" style="background:none; border:none; padding:0.6rem 0;">
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>첨부파일</label>
-                    <input type="file" id="attachment" class="form-control" style="background:none; border:none; padding:0;">
-                    <div class="form-hint">최대 10MB까지 업로드할 수 있습니다.</div>
+                <div id="pinWrap" style="display:none; background:#F2EDE3; border:1px solid var(--border); border-radius:8px; padding:0.9rem 1rem; margin-bottom:1.1rem;">
+                    <label class="check-item" style="font-weight:600;">
+                        <input type="checkbox" id="pinChk" onchange="onPinChkChange()"> 상단 고정
+                    </label>
+                    <div id="pinDateRow" style="display:none; margin-top:0.7rem;">
+                        <div class="form-row" style="margin-bottom:0;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>고정 시작일</label>
+                                <input type="date" id="pinFrom" class="form-control">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>고정 종료일</label>
+                                <input type="date" id="pinTo" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-hint">비워 두면 기간 제한 없이 계속 고정됩니다.</div>
+                    </div>
                 </div>
 
                 <div style="display:flex; gap:1rem; margin-top:1.6rem;">
@@ -863,6 +906,34 @@
     </div>
 
     <!-- ===================== 관리자 메뉴 ===================== -->
+    <!-- ===================== 고정 기간 모달 ===================== -->
+    <div id="pinModal" class="modal-overlay">
+        <div class="modal-content" style="max-width:420px;">
+            <div class="modal-header">
+                <h3>고정 기간 설정</h3>
+                <button class="close-btn" onclick="closePinModal()">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitPinModal();">
+                <p id="pinModalTitleText" style="font-size:0.95rem; color:var(--text-muted); margin-bottom:1rem; word-break:keep-all;"></p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>시작일</label>
+                        <input type="date" id="pinModalFrom" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>종료일</label>
+                        <input type="date" id="pinModalTo" class="form-control">
+                    </div>
+                </div>
+                <div class="form-hint" style="margin-bottom:1rem;">비워 두면 기간 제한 없이 계속 고정됩니다.</div>
+                <div style="display:flex; gap:1rem;">
+                    <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closePinModal()">취소</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ===================== 이름 입력 모달 ===================== -->
     <div id="textModal" class="modal-overlay">
         <div class="modal-content" style="max-width:400px;">
@@ -930,6 +1001,7 @@
         var lastSearchKeyword = '';
         var chipSaved = false;   // ★ 저장됨만 보기
         var chipMine = false;    // 내 게시물만 보기
+        var sortDir = 'desc';    // 'desc' 최신순 / 'asc' 오래된순
 
         var BOARD_NOTICE = '공지사항';
         var BOARD_QNA = 'Q&A';
@@ -1476,6 +1548,13 @@
             applyFilters();
         }
 
+        function toggleSort() {
+            sortDir = (sortDir === 'desc') ? 'asc' : 'desc';
+            document.getElementById('sortIcon').textContent = (sortDir === 'desc') ? '↓' : '↑';
+            document.getElementById('sortLabel').textContent = (sortDir === 'desc') ? '최신순' : '오래된순';
+            applyFilters();
+        }
+
         function toggleChip(which) {
             if (which === 'saved') chipSaved = !chipSaved;
             else chipMine = !chipMine;
@@ -1531,22 +1610,31 @@
         function applyFilters() {
             var cat = document.getElementById('filterCategory').value;
             var sub = document.getElementById('filterSub').value;
-            var sort = document.getElementById('filterSort').value;
+            var sort = sortDir;
 
-            var list = allPosts.slice();
-            if (cat) list = list.filter(function (p) { return p.카테고리 === cat; });
-            if (sub) list = list.filter(function (p) { return p.소분류 === sub; });
-            if (chipSaved) list = list.filter(function (p) { return !!p.saved; });
-            if (chipMine) list = list.filter(function (p) { return !!p.isMine; });
+            function match(p) {
+                if (cat && p.카테고리 !== cat) return false;
+                if (sub && p.소분류 !== sub) return false;
+                if (chipSaved && !p.saved) return false;
+                if (chipMine && !p.isMine) return false;
+                return true;
+            }
 
             function byDate(a, b) {
                 var x = String(a.작성일시 || ''), y = String(b.작성일시 || '');
                 return sort === 'asc' ? (x < y ? -1 : x > y ? 1 : 0) : (x > y ? -1 : x < y ? 1 : 0);
             }
 
-            // 고정된 글만 위로, 나머지는 선택한 정렬 순서
-            var pinned = list.filter(function (p) { return p.고정여부 === 'Y'; });
-            var rest = list.filter(function (p) { return p.고정여부 !== 'Y'; });
+            // 고정 글은 게시판·분류 선택과 무관하게 항상 맨 위에 표시합니다.
+            // 다만 검색 중이거나 저장됨·내 게시물 토글이 켜져 있으면 같은 조건을 적용합니다.
+            var narrowed = !!(lastSearchKeyword || chipSaved || chipMine);
+
+            var pinned = allPosts.filter(function (p) {
+                return p.고정활성 === 'Y' && (!narrowed || match(p));
+            });
+            var rest = allPosts.filter(function (p) {
+                return p.고정활성 !== 'Y' && match(p);
+            });
 
             pinned.sort(function (a, b) {
                 var ao = Number(a.고정순서) || 0, bo = Number(b.고정순서) || 0;
@@ -1575,13 +1663,12 @@
         function postCard(item) {
             var isNotice = item.게시판구분 === BOARD_NOTICE;
             var div = document.createElement('div');
-            div.className = 'post-item' + (item.고정여부 === 'Y' ? ' pinned' : '');
+            div.className = 'post-item' + (item.고정활성 === 'Y' ? ' pinned' : '');
             if (item.숨김여부 === 'Y') div.classList.add('hidden-post');
             div.onclick = function () { openDetail(item); };
 
-            var statusClass = isNotice ? 'status-notice' : (item.상태 === '답변완료' ? 'status-done' : 'status-wait');
             var attachIcon = item.첨부파일명 ? '📎 ' : '';
-            var pinIcon = item.고정여부 === 'Y' ? '📌 ' : '';
+            var pinIcon = item.고정활성 === 'Y' ? '📌 ' : '';
             var dateStr = String(item.작성일시 || '').substring(0, 10);
 
             var meta = document.createElement('div');
@@ -1591,8 +1678,7 @@
                     '<span class="badge ' + (isNotice ? 'badge-board-notice' : 'badge-board-qna') + '">' + esc(item.게시판구분) + '</span>' +
                     '<span class="badge badge-category">' + esc(item.카테고리) + '</span>' +
                     (item.소분류 ? '<span class="badge badge-sub">' + esc(item.소분류) + '</span>' : '') +
-                    '<span class="badge ' + statusClass + '">' + esc(item.상태) + '</span>' +
-                    (item.isMine ? '<span class="badge badge-mine">내 글</span>' : '') +
+                    statusMark(item) +
                 '</div>';
 
             var right = document.createElement('div');
@@ -1622,6 +1708,15 @@
             return div;
         }
 
+        /** 상태 표시 — 답변완료는 초록색 체크, 그 외는 배지 */
+        function statusMark(item) {
+            if (item.상태 === '답변완료') {
+                return '<span class="check-done" title="답변완료">✓</span>';
+            }
+            if (item.게시판구분 === BOARD_NOTICE) return '';
+            return '<span class="badge status-wait">' + esc(item.상태) + '</span>';
+        }
+
         /** 게시물 저장 / 저장 취소 */
         function toggleBookmark(item, starEl) {
             if (!isGas()) { showToast('로컬 모드에서는 저장할 수 없습니다.', true); return; }
@@ -1636,7 +1731,7 @@
                     }
                     showToast(item.saved ? '저장했습니다.' : '저장을 취소했습니다.');
                     if (chipSaved) applyFilters();
-                    if (currentPostData && currentPostData.ID === item.ID) renderDetailActions();
+                    if (currentPostData && currentPostData.ID === item.ID) refreshDetailSave();
                 })
                 .catch(function (e) { showToast(e.message, true); });
         }
@@ -1650,14 +1745,13 @@
             document.getElementById('detailTitle').textContent = item.제목;
             renderBody(document.getElementById('detailContentText'), item.내용, item.본문형식 || 'text');
 
-            var statusClass = isNotice ? 'status-notice' : (item.상태 === '답변완료' ? 'status-done' : 'status-wait');
             document.getElementById('detailMeta').innerHTML =
                 '<span class="badge ' + (isNotice ? 'badge-board-notice' : 'badge-board-qna') + '">' + esc(item.게시판구분) + '</span>' +
                 '<span class="badge badge-type">' + esc(item.구분) + '</span>' +
                 '<span class="badge badge-category">' + esc(item.카테고리) + '</span>' +
                 (item.소분류 ? '<span class="badge badge-sub">' + esc(item.소분류) + '</span>' : '') +
-                '<span class="badge ' + statusClass + '">' + esc(item.상태) + '</span>' +
-                (item.고정여부 === 'Y' ? '<span class="badge badge-mine">📌 고정</span>' : '') +
+                statusMark(item) +
+                (item.고정활성 === 'Y' ? '<span class="badge badge-mine">📌 고정</span>' : '') +
                 '<span style="color:#9e9e9e; margin-left:auto;">' + esc(item.작성자표시 || '-') + ' · ' + esc(item.작성일시) + '</span>';
 
             var attachEl = document.getElementById('detailAttachment');
@@ -1679,21 +1773,26 @@
                 answerSection.style.display = 'none';
             }
 
-            var isAdmin = currentUser && currentUser.role === 'admin';
-            if (isAdmin && !isNotice) {
-                document.getElementById('answerModeArea').style.display = 'block';
-                document.getElementById('editAnswerContent').value = item.답변내용 || '';
-                document.getElementById('answerFormat').value = item.답변형식 || 'text';
-                onFormatChange('answerFormat', 'editAnswerContent');
-            } else {
-                document.getElementById('answerModeArea').style.display = 'none';
-            }
+            // 답변 작성 영역은 '답변 등록/수정' 버튼을 눌렀을 때만 열립니다
+            document.getElementById('answerModeArea').style.display = 'none';
+            editMode = null;
 
             document.getElementById('viewModeArea').style.display = 'block';
             document.getElementById('editModeArea').style.display = 'none';
 
             renderDetailActions();
+            refreshDetailSave();
             document.getElementById('appWrapper').classList.add('view-mode');
+        }
+
+        /** 상세 화면 우측 상단 별표 상태 갱신 */
+        function refreshDetailSave() {
+            var btn = document.getElementById('detailSaveBtn');
+            if (!btn || !currentPostData) return;
+            var on = !!currentPostData.saved;
+            btn.className = 'detail-save' + (on ? ' on' : '');
+            btn.textContent = on ? '★' : '☆';
+            btn.title = on ? '저장 취소' : '저장';
         }
 
         function renderDetailActions() {
@@ -1704,30 +1803,64 @@
 
             var isAdmin = currentUser.role === 'admin';
             var isNotice = item.게시판구분 === BOARD_NOTICE;
-            var canModify = isAdmin || item.canModify;
+            var html = '';
 
-            var saveBtn = '<button class="btn btn-secondary" onclick="toggleBookmark(currentPostData)">' +
-                          (item.saved ? '★ 저장 취소' : '☆ 저장') + '</button>';
-
-            if (isNotice && !isAdmin) {
-                el.innerHTML = saveBtn +
-                    '<span style="color:var(--text-muted); font-size:0.9rem; align-self:center;">공지사항은 인사총무팀만 수정할 수 있습니다.</span>';
+            // ── 담당자(관리자) ──────────────────────────────
+            if (isAdmin) {
+                if (!isNotice) {
+                    html += '<button class="btn btn-primary" onclick="startAnswerEdit()">' +
+                            (item.답변내용 ? '답변 수정' : '답변 등록') + '</button>';
+                }
+                html += (item.숨김여부 === 'Y')
+                    ? '<button class="btn btn-secondary" onclick="unhidePost()">숨김 해제</button>'
+                    : '<button class="btn btn-secondary" onclick="hidePost()">숨김 처리</button>';
+                html += '<button class="btn btn-secondary" onclick="startEdit()">수정</button>';
+                html += '<button class="btn btn-danger" onclick="deletePost()">삭제</button>';
+                el.innerHTML = html;
                 return;
             }
-            if (!canModify) {
-                el.innerHTML = saveBtn +
-                    '<span style="color:var(--text-muted); font-size:0.9rem; align-self:center;">본인이 작성한 글만 수정·삭제할 수 있습니다.</span>';
+
+            // ── 일반 사용자 ────────────────────────────────
+            if (isNotice) {
+                el.innerHTML = '<span class="action-note">공지사항은 인사총무팀만 수정할 수 있습니다.</span>';
+                return;
+            }
+            if (!item.isMine && !item.canModify) {
+                el.innerHTML = '<span class="action-note">본인이 작성한 글만 수정·삭제할 수 있습니다.</span>';
                 return;
             }
 
-            var html = '<button class="btn btn-secondary" onclick="toggleBookmark(currentPostData)">' +
-                       (item.saved ? '★ 저장 취소' : '☆ 저장') + '</button>';
-            if (item.숨김여부 === 'Y') html += '<button class="btn btn-secondary" onclick="unhidePost()">숨김 해제</button>';
-            else html += '<button class="btn btn-secondary" onclick="hidePost()">숨김 처리</button>';
-
+            html += (item.숨김여부 === 'Y')
+                ? '<button class="btn btn-secondary" onclick="unhidePost()">숨김 해제</button>'
+                : '<button class="btn btn-secondary" onclick="hidePost()">숨김 처리</button>';
             html += '<button class="btn btn-secondary" onclick="startEdit()">수정</button>';
             html += '<button class="btn btn-danger" onclick="deletePost()">삭제</button>';
             el.innerHTML = html;
+        }
+
+        // ===================== 답변 작성 (담당자) =====================
+        function startAnswerEdit() {
+            if (!currentPostData) return;
+            editMode = 'answer';
+
+            document.getElementById('viewModeArea').style.display = 'block';
+            document.getElementById('editModeArea').style.display = 'none';
+            document.getElementById('answerModeArea').style.display = 'block';
+            document.getElementById('editAnswerContent').value = currentPostData.답변내용 || '';
+            document.getElementById('answerFormat').value = currentPostData.답변형식 || 'text';
+            onFormatChange('answerFormat', 'editAnswerContent');
+
+            document.getElementById('detailActions').innerHTML =
+                '<button class="btn btn-secondary" onclick="cancelAnswerEdit()">취소</button>' +
+                '<button class="btn btn-primary" id="saveAnswerBtn" onclick="saveAnswer()">저장</button>';
+
+            try { document.getElementById('answerModeArea').scrollIntoView({ block: 'center' }); } catch (e) {}
+        }
+
+        function cancelAnswerEdit() {
+            editMode = null;
+            document.getElementById('answerModeArea').style.display = 'none';
+            renderDetailActions();
         }
 
         function closeDetail() {
@@ -1810,19 +1943,36 @@
             if (!currentPostData) return;
             var content = document.getElementById('editAnswerContent').value;
             if (!content) { showToast('답변 내용을 입력하세요.', true); return; }
+
+            var btn = document.getElementById('saveAnswerBtn');
+            if (btn) { btn.textContent = '저장 중...'; btn.disabled = true; }
+
             callApi('apiAnswerPost', [getToken(), {
                 id: currentPostData.ID,
                 answerContent: content,
                 answerFormat: document.getElementById('answerFormat').value
             }])
                 .then(function () { showToast('답변이 등록되었습니다.'); closeDetail(); searchData(); })
-                .catch(function (e) { showToast(e.message, true); });
+                .catch(function (e) {
+                    showToast(e.message, true);
+                    var b = document.getElementById('saveAnswerBtn');
+                    if (b) { b.textContent = '저장'; b.disabled = false; }
+                });
         }
 
         // ===================== 수정 =====================
         function startEdit() {
             if (!currentPostData) return;
+
+            var isAdmin = currentUser && currentUser.role === 'admin';
+            // 이미 답변이 달린 글은 작성자가 임의로 고치지 못하게 합니다
+            if (!isAdmin && currentPostData.답변내용) {
+                showToast('이미 답변이 등록된 글입니다. 수정이 필요하면 담당자에게 문의해 주세요.', true);
+                return;
+            }
+
             editMode = 'edit';
+            document.getElementById('answerModeArea').style.display = 'none';
             document.getElementById('viewModeArea').style.display = 'none';
             document.getElementById('editModeArea').style.display = 'block';
             document.getElementById('answerModeArea').style.display = 'none';
@@ -1907,6 +2057,8 @@
 
             document.getElementById('anonChk').checked = false;
             document.getElementById('pinChk').checked = false;
+            document.getElementById('pinFrom').value = '';
+            document.getElementById('pinTo').value = '';
             document.getElementById('bodyFormat').value = 'text';
             onFormatChange('bodyFormat', 'content');
             onBoardSelectChange();
@@ -1914,6 +2066,11 @@
             document.getElementById('writeModal').classList.add('show');
         }
         function closeWriteModal() { document.getElementById('writeModal').classList.remove('show'); }
+
+        function onPinChkChange() {
+            document.getElementById('pinDateRow').style.display =
+                document.getElementById('pinChk').checked ? '' : 'none';
+        }
 
         function onBoardSelectChange() {
             var board = document.getElementById('boardSelect').value;
@@ -1923,6 +2080,7 @@
             document.getElementById('writeModalTitle').textContent = isNotice ? '공지사항 등록' : 'Q&A 등록';
             document.getElementById('anonWrap').style.display = isNotice ? 'none' : '';
             document.getElementById('pinWrap').style.display = (isNotice && isAdmin) ? '' : 'none';
+            onPinChkChange();
             document.getElementById('boardHint').textContent = isNotice
                 ? '업무 프로세스·규정 등 주제별 안내를 등록합니다.'
                 : '세부 질문을 등록하면 담당자가 답변합니다.';
@@ -1951,6 +2109,8 @@
                     bodyFormat: document.getElementById('bodyFormat').value,
                     anonymous: document.getElementById('anonChk').checked,
                     pinned: document.getElementById('pinChk').checked,
+                    pinFrom: document.getElementById('pinFrom').value,
+                    pinTo: document.getElementById('pinTo').value,
                     file: filePayload
                 };
                 if (!isGas()) { showToast('로컬 모드에서는 등록할 수 없습니다.', true); return null; }
@@ -2228,8 +2388,8 @@
         // ===================== 게시물 관리 =====================
         function loadManagePosts() {
             var body = document.getElementById('managePostBody');
-            body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>';
-            if (!isGas()) { body.innerHTML = '<tr><td colspan="6" style="text-align:center;">로컬 모드</td></tr>'; return; }
+            body.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">불러오는 중...</td></tr>';
+            if (!isGas()) { body.innerHTML = '<tr><td colspan="7" style="text-align:center;">로컬 모드</td></tr>'; return; }
 
             callApi('apiListManagePosts', [getToken(), {
                 keyword: document.getElementById('postSearchInput').value.trim(),
@@ -2237,7 +2397,7 @@
             }])
             .then(function (res) { renderManagePosts(res.posts || []); })
             .catch(function (e) {
-                body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#b71c1c;">' + esc(e.message) + '</td></tr>';
+                body.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b71c1c;">' + esc(e.message) + '</td></tr>';
             });
         }
 
@@ -2246,7 +2406,7 @@
             body.innerHTML = '';
 
             if (!posts.length) {
-                body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">게시물이 없습니다.</td></tr>';
+                body.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">게시물이 없습니다.</td></tr>';
                 return;
             }
 
@@ -2275,6 +2435,26 @@
                     tdOrder.innerHTML = '<span style="color:#C9C2B4;">-</span>';
                 }
 
+                // 고정 기간
+                var tdPeriod = document.createElement('td');
+                if (post.pinned) {
+                    var txt = (post.pinFrom || post.pinTo)
+                        ? ((post.pinFrom || '제한없음') + ' ~ ' + (post.pinTo || '제한없음'))
+                        : '기간 제한 없음';
+                    var warn = (!post.pinActive) ? ' <span class="badge badge-lock">기간 지남</span>' : '';
+                    tdPeriod.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">' +
+                                         esc(txt) + warn + '</div>';
+                    var pb = document.createElement('button');
+                    pb.type = 'button';
+                    pb.className = 'btn btn-secondary btn-sm';
+                    pb.style.marginTop = '3px';
+                    pb.textContent = '기간 설정';
+                    pb.onclick = function () { editPinPeriod(post); };
+                    tdPeriod.appendChild(pb);
+                } else {
+                    tdPeriod.innerHTML = '<span style="color:#C9C2B4;">-</span>';
+                }
+
                 var tdBoard = document.createElement('td');
                 tdBoard.innerHTML = '<span class="badge ' +
                     (post.board === BOARD_NOTICE ? 'badge-board-notice' : 'badge-board-qna') + '">' +
@@ -2290,7 +2470,7 @@
                 tdDate.style.whiteSpace = 'nowrap';
                 tdDate.textContent = String(post.created || '').substring(0, 10);
 
-                [tdPin, tdOrder, tdBoard, tdCat, tdTitle, tdDate].forEach(function (td) { tr.appendChild(td); });
+                [tdPin, tdOrder, tdPeriod, tdBoard, tdCat, tdTitle, tdDate].forEach(function (td) { tr.appendChild(td); });
                 body.appendChild(tr);
             });
         }
@@ -2304,6 +2484,32 @@
             b.style.marginRight = '3px';
             b.onclick = handler;
             return b;
+        }
+
+        var pinModalPost = null;
+
+        function editPinPeriod(post) {
+            pinModalPost = post;
+            document.getElementById('pinModalTitleText').textContent = post.title;
+            document.getElementById('pinModalFrom').value = post.pinFrom || '';
+            document.getElementById('pinModalTo').value = post.pinTo || '';
+            document.getElementById('pinModal').classList.add('show');
+        }
+        function closePinModal() {
+            document.getElementById('pinModal').classList.remove('show');
+            pinModalPost = null;
+        }
+        function submitPinModal() {
+            if (!pinModalPost) return;
+            var from = document.getElementById('pinModalFrom').value;
+            var to = document.getElementById('pinModalTo').value;
+            if (from && to && from > to) { showToast('종료일이 시작일보다 빠릅니다.', true); return; }
+
+            var id = pinModalPost.ID;
+            closePinModal();
+            callApi('apiSetPinned', [getToken(), { id: id, pinned: true, from: from, to: to }])
+                .then(function () { showToast('고정 기간을 저장했습니다.'); loadManagePosts(); })
+                .catch(function (e) { showToast(e.message, true); });
         }
 
         function setPinned(id, pinned) {
